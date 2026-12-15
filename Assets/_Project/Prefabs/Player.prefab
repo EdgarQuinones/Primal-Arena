@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 1482692912065733045}
   - component: {fileID: 8159728962730049786}
   - component: {fileID: 3709749084338486617}
-  - component: {fileID: 8243477938116205198}
+  - component: {fileID: 5909819668822746812}
+  - component: {fileID: 4425941705418170114}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -88,8 +89,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  m_Color: {r: 0.080343716, g: 0.6037736, b: 0, a: 1}
+  m_Sprite: {fileID: -3858063850402955622, guid: eb6dab1c6dc46bf41aea67ed630a55fe, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -152,10 +153,6 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
     m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
-    m_ActionName: 'Player/Look[/Mouse/delta]'
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8159728962730049786}
@@ -237,7 +234,19 @@ MonoBehaviour:
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3709749084338486617}
+        m_TargetAssemblyTypeName: PlayerFollowMouse, Assembly-CSharp
+        m_MethodName: OnLook
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: aef823a3-7c2c-40e4-87f4-7ad771d88dec
     m_ActionName: Player/MousePosition
   m_NeverAutoSwitchControlSchemes: 0
@@ -285,7 +294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   MaxHealth: 100
-  flashDuration: 0.25
+  animator: {fileID: 0}
 --- !u!114 &8159728962730049786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,8 +310,11 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
-  radius: 0.5
-  offset: 0.9
+  attackDuration: 0.35
+  attackCooldown: 0.4
+  attackHeight: 0.2
+  radius: 0.84
+  offset: 0.38
   damage: 35
 --- !u!114 &3709749084338486617
 MonoBehaviour:
@@ -316,7 +328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2391d1c98dae4d8459d9ec7fa97071ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!61 &8243477938116205198
+--- !u!61 &5909819668822746812
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -350,15 +362,37 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.055661395, y: 0.033020496}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.38, y: 0.5}
+    oldSize: {x: 1.7333333, y: 1.4}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.60534894, y: 0.990276}
   m_EdgeRadius: 0
+--- !u!95 &4425941705418170114
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2599815014134044644}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 889e8a456e96be140819e934c2f1b08a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

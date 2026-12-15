@@ -5,7 +5,16 @@ public class PlayerCombat : MonoBehaviour
 {
     [SerializeField]
     private LayerMask enemyLayer;
-    PlayerFollowMouse playerMovement;
+    PlayerFollowMouse playerFollowMouse;
+    private Animator animator;
+    private Rigidbody2D rb;
+
+    [SerializeField]
+    private float attackDuration = 0.35f, attackCooldown = 1.0f, attackHeight = 0.2f;
+    private float nextAttack, attackFinished;
+    private bool _isAttacking = false;
+    public bool isAttacking => _isAttacking;
+    private bool canHit = true;
 
     // Ability stats
     [Header("Attack Stats")]
@@ -16,16 +25,27 @@ public class PlayerCombat : MonoBehaviour
 
     private void Awake()
     {
-        playerMovement = GetComponent<PlayerFollowMouse>();
+        playerFollowMouse = GetComponent<PlayerFollowMouse>();
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        // Used to prevent movement while player is attacking
+        _isAttacking = Time.time < attackFinished;
     }
 
     // Called every time player presses M1
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed)
+        if (!context.performed || Time.time < nextAttack || !canHit)
             return;
 
-        Debug.Log("Player Attack!");
+        attackFinished = Time.time + attackDuration;
+
+        rb.linearVelocity = Vector2.zero;
+        animator.SetTrigger("Attack1");
 
         // Tracks every single enemy that was in the collider on the frame
         // that the player attacked
@@ -36,30 +56,24 @@ public class PlayerCombat : MonoBehaviour
         
         foreach (Collider2D enemy in currentEnemies)
         {
+            Debug.Log("Enemy Hit!");
             Health enemyHealth = enemy.GetComponent<Health>();
 
-            enemyHealth.takeDamage(damage);
+            enemyHealth.TakeDamage(damage);
         }
 
+        nextAttack = Time.time + attackCooldown;
     }
 
     // Gets the location the attack will be, based on the last direction the player faced,
     // and some tweaking variables 
     private Vector2 getAttackPoint()
     {
-        return (Vector2)transform.position + (offset * playerMovement.lastDirection);
+        return (Vector2)transform.position + (offset * (new Vector2(playerFollowMouse.lastDirection.x, attackHeight)));
     }
 
-    // Test player attack collider
-    private void OnDrawGizmos()
+    public void CanHit(bool canHit)
     {
-        if (playerMovement == null)
-            return;
-
-        Gizmos.color = new Color(0.75f, 0.0f, 0.0f, 0.75f);
-        Gizmos.DrawWireSphere(
-            getAttackPoint(),
-            radius);
+        this.canHit = canHit;
     }
-
 }

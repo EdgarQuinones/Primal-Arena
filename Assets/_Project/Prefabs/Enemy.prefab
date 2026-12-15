@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3291323964890850169}
   - component: {fileID: 5939433796627317699}
   - component: {fileID: 3713700313736912520}
+  - component: {fileID: 8922634298353984836}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -86,8 +87,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.7075472, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: -9150489477472823759, guid: 5fe2e767cc4f0fc4aa22c9098d35dc81, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -136,7 +137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   MaxHealth: 100
-  flashDuration: 0.25
+  animator: {fileID: 0}
 --- !u!58 &3291323964890850169
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -202,3 +203,25 @@ MonoBehaviour:
   maxAttackRange: 1.5
   attackCooldown: 1
   damage: 10
+--- !u!95 &8922634298353984836
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2601220191775811223}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 41c90eb6a39632046ac346183de7f37c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

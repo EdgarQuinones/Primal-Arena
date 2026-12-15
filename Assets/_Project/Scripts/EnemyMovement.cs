@@ -5,6 +5,8 @@ public class EnemyMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Transform player;
     private Vector2 moveDirection;
+    private SpriteRenderer sr;
+    private Animator animator;
 
     [SerializeField]
     private float speed = 2.0f, minRange = 1.0f;
@@ -16,6 +18,8 @@ public class EnemyMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        sr = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -24,6 +28,8 @@ public class EnemyMovement : MonoBehaviour
         Vector3 direction = (player.position - transform.position).normalized;
         _currentRange = (player.position - transform.position).magnitude;
         moveDirection = direction;
+
+        sr.flipX = moveDirection.x < 0;
     }
 
     private void FixedUpdate()
@@ -36,5 +42,7 @@ public class EnemyMovement : MonoBehaviour
             rb.linearVelocity = moveDirection * speed;
         else
             rb.linearVelocity = Vector2.zero;
+
+        animator.SetBool("isRunning", rb.linearVelocity.magnitude > 0.01);
     }
 }

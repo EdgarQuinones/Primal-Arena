@@ -1,50 +1,55 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UIElements;
+using UnityEngine.XR;
 
 public class Health : MonoBehaviour
 {
     [SerializeField]
     private int MaxHealth = 100;
-
-    [SerializeField]
-    private float flashDuration = 0.25f;
+    Animator animator;
 
     private int _currentHealth;
     SpriteRenderer sr;
+    Rigidbody2D rb;
     Color originalColor;
     Color hurtColor = Color.white;
     public int currentHealth => _currentHealth;
+    private bool _isAlive = true;
+    public bool isAlive => _isAlive;
 
     private void Awake()
     {
         _currentHealth = MaxHealth;
         sr = GetComponent<SpriteRenderer>();
         originalColor = sr.color;
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
     }
 
-    public void takeDamage(int dmg)
+    public void TakeDamage(int dmg)
     {
-        // Prevent negative numbers if in the future they were to gain health
+        // Prevent negative numbers
         _currentHealth = Mathf.Max(0, _currentHealth - dmg);
 
-        Debug.Log(this.name + " hurt!\nRemaining Health: "+ currentHealth);
+        animator.SetTrigger("Hurt");
 
-        StartCoroutine(hurtAnimation());
-
-        if (_currentHealth <= 0)
+        if (currentHealth <= 0)
         {
-            gameObject.SetActive(false);
+            animator.SetTrigger("Death");    
         }
     }
 
-    // Using a coroutine, briefly change their color to show
-    // they are hurt, then change back to their original color
-    private IEnumerator hurtAnimation()
+    public void Death()
     {
-        sr.color = hurtColor;
-        yield return new WaitForSeconds(flashDuration);
-        sr.color = originalColor;
+        _isAlive = false;
+        gameObject.SetActive(false);
+        //rb.simulated = false;
+        //sr.enabled = false;
+        //animator.enabled = false;
     }
 
 }
+
+
 
