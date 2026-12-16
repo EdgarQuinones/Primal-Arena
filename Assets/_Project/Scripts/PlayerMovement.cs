@@ -40,10 +40,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (!health.isAlive)
-            return;
-
-        if (playerCombat.isAttacking)
+        if (playerCombat.isAttacking || !health.isAlive)
         {
             rb.linearVelocity = Vector2.zero;
             return;

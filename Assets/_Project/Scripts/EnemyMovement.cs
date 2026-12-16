@@ -7,6 +7,7 @@ public class EnemyMovement : MonoBehaviour
     private Vector2 moveDirection;
     private SpriteRenderer sr;
     private Animator animator;
+    private EnemyCombat enemyCombat;
 
     [SerializeField]
     private float speed = 2.0f, minRange = 1.0f;
@@ -20,6 +21,7 @@ public class EnemyMovement : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
         sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        enemyCombat = GetComponent<EnemyCombat>();
     }
 
     private void Update()
@@ -36,6 +38,12 @@ public class EnemyMovement : MonoBehaviour
     {
         if (!player)
             return;
+
+        if (enemyCombat.isAttacking)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
 
         // Moves enemy toward player
         if (_currentRange >= minRange)

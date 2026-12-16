@@ -9,6 +9,9 @@ public class Health : MonoBehaviour
     private int MaxHealth = 100;
     Animator animator;
 
+    [SerializeField]
+    private float deathTimer = 1.0f;
+
     private int _currentHealth;
     SpriteRenderer sr;
     Rigidbody2D rb;
@@ -29,24 +32,32 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int dmg)
     {
+        if (!isAlive)
+            return;
+
         // Prevent negative numbers
         _currentHealth = Mathf.Max(0, _currentHealth - dmg);
+
+        Debug.Log(gameObject.name +" was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
 
         animator.SetTrigger("Hurt");
 
         if (currentHealth <= 0)
         {
-            animator.SetTrigger("Death");    
+            _isAlive = false;
+            animator.SetTrigger("Death");
+            animator.SetBool("isAlive", isAlive);
         }
     }
 
     public void Death()
     {
-        _isAlive = false;
+        Invoke("_Death", deathTimer);
+    }
+
+    private void _Death()
+    {
         gameObject.SetActive(false);
-        //rb.simulated = false;
-        //sr.enabled = false;
-        //animator.enabled = false;
     }
 
 }

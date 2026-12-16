@@ -3,10 +3,12 @@ using UnityEngine;
 public class EnemyCombat : MonoBehaviour
 {
     [SerializeField]
-    private float maxAttackRange = 1.5f, attackCooldown = 1.0f;
+    private float maxAttackRange = 1.5f, attackCooldown = 1.0f, attackDuration = 0.25f;
+    private float attackFinished;
     [SerializeField]
     private int damage = 10;
-    private bool canHit = true;
+    private bool canHit = true, _isAttacking = false;
+    public bool isAttacking => _isAttacking;
 
     private float nextAttack;
 
@@ -23,8 +25,11 @@ public class EnemyCombat : MonoBehaviour
 
     private void Update()
     {
-       if (enemyMovement.currentRange <= maxAttackRange && Time.time > nextAttack && canHit)
+        _isAttacking = Time.time < attackFinished;
+
+        if (enemyMovement.currentRange <= maxAttackRange && Time.time > nextAttack && canHit && !isAttacking && playerHealth.isAlive)
         {
+            attackFinished = Time.time + attackDuration;
             playerHealth.TakeDamage(damage);
             nextAttack = Time.time + attackCooldown;
             animator.SetTrigger("Attack1");
