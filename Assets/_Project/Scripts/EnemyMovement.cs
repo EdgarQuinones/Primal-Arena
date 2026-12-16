@@ -8,6 +8,7 @@ public class EnemyMovement : MonoBehaviour
     private SpriteRenderer sr;
     private Animator animator;
     private EnemyCombat enemyCombat;
+    private Health health;
 
     [SerializeField]
     private float speed = 2.0f, minRange = 1.0f;
@@ -22,6 +23,7 @@ public class EnemyMovement : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         enemyCombat = GetComponent<EnemyCombat>();
+        health = GetComponent<Health>();
     }
 
     private void Update()
@@ -39,7 +41,7 @@ public class EnemyMovement : MonoBehaviour
         if (!player)
             return;
 
-        if (enemyCombat.isAttacking)
+        if (enemyCombat.isAttacking || !health.isAlive)
         {
             rb.linearVelocity = Vector2.zero;
             return;

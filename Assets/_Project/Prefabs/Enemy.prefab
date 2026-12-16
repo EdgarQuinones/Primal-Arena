@@ -16,9 +16,10 @@ GameObject:
   - component: {fileID: 5939433796627317699}
   - component: {fileID: 3713700313736912520}
   - component: {fileID: 8922634298353984836}
+  - component: {fileID: 2843123883766462233}
   m_Layer: 7
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,8 +174,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: -0.081243336, y: 0.08684677}
+  m_Radius: 0.54202265
 --- !u!114 &5939433796627317699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,6 +205,7 @@ MonoBehaviour:
   maxAttackRange: 1.5
   attackCooldown: 1
   attackDuration: 0.25
+  hitAfterHurtDelay: 0.25
   damage: 10
 --- !u!95 &8922634298353984836
 Animator:
@@ -227,3 +229,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2843123883766462233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2601220191775811223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 751c023236765d7448eef323c3b224a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayFootstep

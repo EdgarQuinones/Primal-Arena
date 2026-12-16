@@ -42,6 +42,7 @@ public class EnemyCombat : MonoBehaviour
             playerHealth.TakeDamage(damage);
             nextAttack = Time.time + attackCooldown;
             animator.SetTrigger("Attack1");
+            readyToHit = false;
         }
     }
 

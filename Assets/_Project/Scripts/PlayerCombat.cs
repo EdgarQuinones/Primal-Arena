@@ -10,19 +10,19 @@ public class PlayerCombat : MonoBehaviour
     private Rigidbody2D rb;
     private Health health;
 
+    // Ability stats
+    [Header("Attack Stats")]
     [SerializeField]
-    private float attackDuration = 0.35f, attackCooldown = 1.0f, attackHeight = 0.2f;
+    private int damage = 35;
+    [SerializeField]
+    private float attackDuration = 0.35f, attackCooldown = 1.0f, attackHeight = 0.2f, radius = 0.75f, offset = 1.0f;
+
     private float nextAttack, attackFinished;
     private bool _isAttacking = false;
     public bool isAttacking => _isAttacking;
     private bool canHit = true;
 
-    // Ability stats
-    [Header("Attack Stats")]
-    [SerializeField]
-    private float radius = 0.75f, offset = 1.0f;
-    [SerializeField]
-    private int damage = 35;
+
 
     private void Awake()
     {
@@ -43,7 +43,7 @@ public class PlayerCombat : MonoBehaviour
     {
         if (!context.performed || Time.time < nextAttack || !canHit || !health.isAlive)
             return;
-
+  
         attackFinished = Time.time + attackDuration;
 
         rb.linearVelocity = Vector2.zero;
@@ -72,6 +72,18 @@ public class PlayerCombat : MonoBehaviour
     private Vector2 getAttackPoint()
     {
         return (Vector2)transform.position + (offset * (new Vector2(playerFollowMouse.lastDirection.x, attackHeight)));
+    }
+
+    // Test player attack collider
+    private void OnDrawGizmos()
+    {
+        if (playerFollowMouse == null)
+            return;
+
+        Gizmos.color = new Color(0.75f, 0.0f, 0.0f, 0.75f);
+        Gizmos.DrawWireSphere(
+            getAttackPoint(),
+            radius);
     }
 
     public void CanHit(bool canHit)

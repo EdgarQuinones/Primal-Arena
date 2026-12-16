@@ -10,6 +10,7 @@ public class Health : MonoBehaviour
     Animator animator;
     [SerializeField]
     private Sprite deathSprite;
+    CircleCollider2D cc; 
 
     [SerializeField]
     private float deathTimer = 1.0f;
@@ -30,6 +31,9 @@ public class Health : MonoBehaviour
         originalColor = sr.color;
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+
+        if (gameObject.tag == "Enemy")
+            cc = GetComponent<CircleCollider2D>();
     }
 
     public void TakeDamage(int dmg)
@@ -42,13 +46,12 @@ public class Health : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            //Debug.Log(gameObject.name + " is defeated!");
+            Debug.Log(gameObject.name + " is defeated!");
             _isAlive = false;
-            animator.SetBool("isAlive", isAlive);
             animator.SetTrigger("Death");
         } else
         {
-            //Debug.Log(gameObject.name + " was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
+            Debug.Log(gameObject.name + " was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
             animator.SetTrigger("Hurt");
         }
     }
@@ -57,6 +60,8 @@ public class Health : MonoBehaviour
     {
         animator.enabled = false;
         sr.sprite = deathSprite;
+        if (gameObject.tag == "Enemy")
+            cc.enabled = false;
         //Debug.Log("Death sprite set");
         Invoke("_Death", deathTimer);
     }

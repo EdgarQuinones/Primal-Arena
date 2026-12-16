@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 3709749084338486617}
   - component: {fileID: 5909819668822746812}
   - component: {fileID: 4425941705418170114}
+  - component: {fileID: 6876092289950350396}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -311,12 +312,12 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  damage: 35
   attackDuration: 0.35
   attackCooldown: 0.4
-  attackHeight: 0.2
+  attackHeight: 0.17
   radius: 0.84
-  offset: 0.38
-  damage: 35
+  offset: 0.56
 --- !u!114 &3709749084338486617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,3 +398,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6876092289950350396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2599815014134044644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 751c023236765d7448eef323c3b224a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
