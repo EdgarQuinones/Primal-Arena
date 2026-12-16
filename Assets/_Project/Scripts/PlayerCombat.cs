@@ -8,6 +8,7 @@ public class PlayerCombat : MonoBehaviour
     PlayerFollowMouse playerFollowMouse;
     private Animator animator;
     private Rigidbody2D rb;
+    private Health health;
 
     [SerializeField]
     private float attackDuration = 0.35f, attackCooldown = 1.0f, attackHeight = 0.2f;
@@ -28,6 +29,7 @@ public class PlayerCombat : MonoBehaviour
         playerFollowMouse = GetComponent<PlayerFollowMouse>();
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        health = GetComponent<Health>();
     }
 
     private void Update()
@@ -39,7 +41,7 @@ public class PlayerCombat : MonoBehaviour
     // Called every time player presses M1
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || Time.time < nextAttack || !canHit)
+        if (!context.performed || Time.time < nextAttack || !canHit || !health.isAlive)
             return;
 
         attackFinished = Time.time + attackDuration;

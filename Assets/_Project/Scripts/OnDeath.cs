@@ -5,7 +5,7 @@ public class OnDeath : StateMachineBehaviour
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     //override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     //{
-    //    
+    //    Debug.Log("Death: Enter");
     //}
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
@@ -18,6 +18,7 @@ public class OnDeath : StateMachineBehaviour
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         // Prevents character from disppearing prior to death animation finishing
+        //Debug.Log("Death: Exit");
         animator.GetComponent<Health>().Death();
     }
 

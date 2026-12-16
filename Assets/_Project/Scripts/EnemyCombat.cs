@@ -3,11 +3,11 @@ using UnityEngine;
 public class EnemyCombat : MonoBehaviour
 {
     [SerializeField]
-    private float maxAttackRange = 1.5f, attackCooldown = 1.0f, attackDuration = 0.25f;
+    private float maxAttackRange = 1.5f, attackCooldown = 1.0f, attackDuration = 0.25f, hitAfterHurtDelay = 0.25f;
     private float attackFinished;
     [SerializeField]
     private int damage = 10;
-    private bool canHit = true, _isAttacking = false;
+    private bool canHit = true, _isAttacking = false, tempCanHit = true, readyToHit;
     public bool isAttacking => _isAttacking;
 
     private float nextAttack;
@@ -27,7 +27,16 @@ public class EnemyCombat : MonoBehaviour
     {
         _isAttacking = Time.time < attackFinished;
 
-        if (enemyMovement.currentRange <= maxAttackRange && Time.time > nextAttack && canHit && !isAttacking && playerHealth.isAlive)
+        readyToHit = (enemyMovement.currentRange <= maxAttackRange
+            && Time.time > nextAttack
+            && canHit
+            && !isAttacking
+            && playerHealth.isAlive);
+    }
+
+    private void FixedUpdate()
+    {
+        if (readyToHit)
         {
             attackFinished = Time.time + attackDuration;
             playerHealth.TakeDamage(damage);
@@ -35,8 +44,24 @@ public class EnemyCombat : MonoBehaviour
             animator.SetTrigger("Attack1");
         }
     }
+
     public void CanHit(bool canHit)
     {
+        if (canHit)
+        {
+            tempCanHit = canHit;
+
+            // Gives the enemy a slight stun after being hit to give 
+            // the player a benifit for hitting the enemy
+            Invoke("_CanHit", hitAfterHurtDelay);
+            return;
+        }
+
         this.canHit = canHit;
+    }
+
+    private void _CanHit()
+    {
+        canHit = tempCanHit;
     }
 }

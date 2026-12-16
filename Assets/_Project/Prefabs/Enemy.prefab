@@ -137,7 +137,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   MaxHealth: 100
-  animator: {fileID: 0}
+  deathSprite: {fileID: -8082230524833895754, guid: 722d722a63024b74fadfb6fb14ba64aa, type: 3}
+  deathTimer: 1
 --- !u!58 &3291323964890850169
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -202,6 +203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   maxAttackRange: 1.5
   attackCooldown: 1
+  attackDuration: 0.25
   damage: 10
 --- !u!95 &8922634298353984836
 Animator:

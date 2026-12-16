@@ -294,7 +294,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   MaxHealth: 100
-  animator: {fileID: 0}
+  deathSprite: {fileID: 4699135063730355073, guid: e6321fc650327254eb3adc0e9267916c, type: 3}
+  deathTimer: 1
 --- !u!114 &8159728962730049786
 MonoBehaviour:
   m_ObjectHideFlags: 0

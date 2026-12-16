@@ -1,19 +1,12 @@
 using UnityEngine;
 
-public class OnHurt : StateMachineBehaviour
-{ 
+public class OnIdle : StateMachineBehaviour
+{
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        // While in hit animation, player cannot hit
-        if (animator.gameObject.tag == "Player")
-        {
-            animator.GetComponent<PlayerCombat>().CanHit(false);
-        } else
-        {
-            animator.GetComponent<EnemyCombat>().CanHit(false);
-        }
-    }
+    //override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    //{
+    //    Debug.Log("Idle: Enter");
+    //}
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     //override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
@@ -22,19 +15,10 @@ public class OnHurt : StateMachineBehaviour
     //}
 
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        if (animator.gameObject.tag == "Player")
-        {
-            animator.GetComponent<PlayerCombat>().CanHit(true);
-        } else
-        {
-            animator.GetComponent<EnemyCombat>().CanHit(false);
-
-        }
-
-
-    }
+    //override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    //{
+    //    Debug.Log("Idle: Exit");
+    //}
 
     // OnStateMove is called right after Animator.OnAnimatorMove()
     //override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)

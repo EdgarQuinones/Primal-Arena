@@ -8,6 +8,8 @@ public class Health : MonoBehaviour
     [SerializeField]
     private int MaxHealth = 100;
     Animator animator;
+    [SerializeField]
+    private Sprite deathSprite;
 
     [SerializeField]
     private float deathTimer = 1.0f;
@@ -38,25 +40,30 @@ public class Health : MonoBehaviour
         // Prevent negative numbers
         _currentHealth = Mathf.Max(0, _currentHealth - dmg);
 
-        Debug.Log(gameObject.name +" was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
-
-        animator.SetTrigger("Hurt");
-
         if (currentHealth <= 0)
         {
+            //Debug.Log(gameObject.name + " is defeated!");
             _isAlive = false;
-            animator.SetTrigger("Death");
             animator.SetBool("isAlive", isAlive);
+            animator.SetTrigger("Death");
+        } else
+        {
+            //Debug.Log(gameObject.name + " was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
+            animator.SetTrigger("Hurt");
         }
     }
 
     public void Death()
     {
+        animator.enabled = false;
+        sr.sprite = deathSprite;
+        //Debug.Log("Death sprite set");
         Invoke("_Death", deathTimer);
     }
 
     private void _Death()
     {
+        //Debug.Log("_Death() ran");
         gameObject.SetActive(false);
     }
 
