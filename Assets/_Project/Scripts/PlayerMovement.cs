@@ -32,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
     
     private void FixedUpdate()
     {
-        if (!health.isAlive || playerCombat.isAttacking)
+        if (!health.isAlive)
             return;
 
         rb.linearVelocity = moveInput * speed;
@@ -40,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (playerCombat.isAttacking || !health.isAlive)
+        if (!health.isAlive)
         {
             rb.linearVelocity = Vector2.zero;
             return;
