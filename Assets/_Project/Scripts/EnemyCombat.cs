@@ -25,6 +25,9 @@ public class EnemyCombat : MonoBehaviour
 
     private void Update()
     {
+        if (!playerHealth)
+            return;
+
         _isAttacking = Time.time < attackFinished;
 
         readyToHit = (enemyMovement.currentRange <= maxAttackRange

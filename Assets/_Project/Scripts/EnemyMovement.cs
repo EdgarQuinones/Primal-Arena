@@ -29,6 +29,9 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         // Gets direction of player relative to enemy
+        if (!player)
+            return; 
+
         Vector3 direction = (player.position - transform.position).normalized;
         _currentRange = (player.position - transform.position).magnitude;
         moveDirection = direction;

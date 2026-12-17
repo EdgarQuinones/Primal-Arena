@@ -9,7 +9,7 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Gate
   - Water
   - UI
   - Player
@@ -41,6 +41,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Arena
+    uniqueID: 2916106455
     locked: 0
   m_RenderingLayers:
   - Default

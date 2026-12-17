@@ -46,12 +46,12 @@ public class Health : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            Debug.Log(gameObject.name + " is defeated!");
+            //Debug.Log(gameObject.name + " is defeated!");
             _isAlive = false;
             animator.SetTrigger("Death");
         } else
         {
-            Debug.Log(gameObject.name + " was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
+            //Debug.Log(gameObject.name + " was hit for " + dmg + " damage.\nRemaining Health: " + currentHealth);
             animator.SetTrigger("Hurt");
         }
     }
@@ -68,8 +68,9 @@ public class Health : MonoBehaviour
 
     private void _Death()
     {
-        //Debug.Log("_Death() ran");
-        gameObject.SetActive(false);
+        Destroy(gameObject);
+        if (gameObject.tag == "Player")
+            GameManager.GameOver(false);
     }
 
 }

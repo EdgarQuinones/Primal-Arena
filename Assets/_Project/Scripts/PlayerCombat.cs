@@ -58,7 +58,7 @@ public class PlayerCombat : MonoBehaviour
         
         foreach (Collider2D enemy in currentEnemies)
         {
-            Debug.Log("Enemy Hit!");
+            //Debug.Log("Enemy Hit!");
             Health enemyHealth = enemy.GetComponent<Health>();
 
             enemyHealth.TakeDamage(damage);
@@ -75,16 +75,16 @@ public class PlayerCombat : MonoBehaviour
     }
 
     // Test player attack collider
-    private void OnDrawGizmos()
-    {
-        if (playerFollowMouse == null)
-            return;
+    //private void OnDrawGizmos()
+    //{
+    //    if (playerFollowMouse == null)
+    //        return;
 
-        Gizmos.color = new Color(0.75f, 0.0f, 0.0f, 0.75f);
-        Gizmos.DrawWireSphere(
-            getAttackPoint(),
-            radius);
-    }
+    //    Gizmos.color = new Color(0.75f, 0.0f, 0.0f, 0.75f);
+    //    Gizmos.DrawWireSphere(
+    //        getAttackPoint(),
+    //        radius);
+    //}
 
     public void CanHit(bool canHit)
     {
