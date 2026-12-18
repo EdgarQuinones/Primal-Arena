@@ -15,6 +15,11 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        MenuMusic.StopMusic();
+    }
+
     public void Again()
     {
         SceneManager.LoadScene("Game");

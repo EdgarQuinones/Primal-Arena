@@ -15,10 +15,12 @@ public enum SoundType
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
 {
-    [SerializeField] 
-    private AudioClip[] soundList;
+    [SerializeField] private AudioClip[] soundList;
     private static SoundManager Instance; 
     private AudioSource audioSource;
+    [SerializeField] private AudioSource crowdNoise;
+    [SerializeField] private AudioSource orcRoar;
+    [SerializeField] private AudioSource fightingMusic;
 
     private void Awake()
     {
