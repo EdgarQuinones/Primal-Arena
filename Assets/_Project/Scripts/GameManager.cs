@@ -36,11 +36,11 @@ public class GameManager : MonoBehaviour
         if (win)
         {
             //Debug.Log("Game over, Player won!");
-            Instance.gameOverScreen.Setup(Instance.waveSpawner.wavesSurvived);
+            Instance.gameOverScreen.Setup();
         } else
         {
             //Debug.Log("Game over, Player lost...");
-            Instance.gameOverScreen.Setup(Instance.waveSpawner.wavesSurvived);
+            Instance.gameOverScreen.Setup();
         }
     }
 }
