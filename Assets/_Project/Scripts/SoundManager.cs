@@ -8,7 +8,8 @@ public enum SoundType
     HURTORC,
     DEATHKNIGHT,
     DEATHORC,
-    FOOTSTEP
+    FOOTSTEP,
+    WARHORN
 }
 
 [RequireComponent(typeof(AudioSource))]

@@ -48,6 +48,7 @@ public class WaveSpawner : MonoBehaviour
     {
         // boss angry animation
         // horn plays
+        SoundManager.PlaySound(SoundType.WARHORN);
         // UI notification
         nextSpawnTime++; // Give 1 second spawn dalay for first enemy of everyway
         currentWaveNumber++;
