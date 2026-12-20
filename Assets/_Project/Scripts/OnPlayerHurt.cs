@@ -1,20 +1,11 @@
 using UnityEngine;
 
-public class OnHurt : StateMachineBehaviour
-{ 
+public class OnPlayerHurt : StateMachineBehaviour
+{
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        //Debug.Log("Hurt: Enter");
-
-        // While in hit animation, player cannot hit
-        if (animator.gameObject.tag == "Player")
-        {
-            animator.GetComponent<PlayerCombat>().CanHit(false);
-        } else
-        {
-            animator.GetComponent<EnemyCombat>().CanHit(false);
-        }
+        animator.GetComponent<Health>().SetIsHurting(true);
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
@@ -26,17 +17,7 @@ public class OnHurt : StateMachineBehaviour
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        //Debug.Log("Hurt: Exit");
-
-        if (animator.gameObject.tag == "Player")
-        {
-            animator.GetComponent<PlayerCombat>().CanHit(true);
-        } else
-        {
-            animator.GetComponent<EnemyCombat>().CanHit(true);
-
-        }
-
+        animator.GetComponent<Health>().SetIsHurting(false);
 
     }
 

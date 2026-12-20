@@ -179,8 +179,8 @@ AnimatorState:
   - {fileID: -6049462937819697782}
   - {fileID: -6276797412383370357}
   m_StateMachineBehaviours:
-  - {fileID: 2917974010579453665}
   - {fileID: -5159613858765308497}
+  - {fileID: -3158687322749651599}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -267,6 +267,7 @@ AnimatorState:
   - {fileID: 6520682372602637682}
   m_StateMachineBehaviours:
   - {fileID: -7030192259984676350}
+  - {fileID: 4214505327029549534}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -349,6 +350,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OnSoundEnter
   sound: 3
   volume: 1
+--- !u!114 &-3158687322749651599
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e97a749bdfa54146949db35b9ca24b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &-3149298258265929731
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -630,6 +643,18 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!114 &4214505327029549534
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c2411ab426342043952682b4a2e4f82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1101 &5893194582822534864
 AnimatorStateTransition:
   m_ObjectHideFlags: 1

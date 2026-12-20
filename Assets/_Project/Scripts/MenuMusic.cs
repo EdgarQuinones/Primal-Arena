@@ -28,6 +28,6 @@ public class MenuMusic : MonoBehaviour
 
     public static void StopMusic()
     {
-        Instance._audioSource.Stop();
+        Instance._audioSource.Stop();   
     }
 }

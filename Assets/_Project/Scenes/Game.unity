@@ -971,7 +971,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &345419819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1968,7 +1968,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba5fc556c6c8f374ca4cbbde5ad09ddf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  wavesText: {fileID: 0}
 --- !u!114 &588281638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3503,7 +3502,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 640, y: 360}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -5361,10 +5360,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1482692912065733045, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: MaxHealth
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 2599815014134044644, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
       propertyPath: m_Name
       value: Player

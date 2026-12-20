@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         MenuMusic.StopMusic();
+        Time.timeScale = 1;
     }
 
     public void Again()
@@ -33,6 +34,7 @@ public class GameManager : MonoBehaviour
     public static void GameOver(bool win)
     {
         Instance._gameOver = true;
+        Time.timeScale = 0;
         if (win)
         {
             //Debug.Log("Game over, Player won!");

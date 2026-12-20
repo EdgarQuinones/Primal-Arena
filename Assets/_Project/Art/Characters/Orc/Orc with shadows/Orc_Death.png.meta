@@ -178,10 +178,10 @@ TextureImporter:
       name: Orc_Death_2
       rect:
         serializedVersion: 2
-        x: 237
-        y: 48
-        width: 15
-        height: 13
+        x: 236
+        y: 39
+        width: 30
+        height: 23
       alignment: 9
       pivot: {x: 0.33, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,10 +200,10 @@ TextureImporter:
       name: Orc_Death_4
       rect:
         serializedVersion: 2
-        x: 336
-        y: 40
-        width: 15
-        height: 14
+        x: 335
+        y: 39
+        width: 31
+        height: 16
       alignment: 9
       pivot: {x: 0.33, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -214,72 +214,6 @@ TextureImporter:
       bones: []
       spriteID: 6bae47eb82626df80800000000000000
       internalID: -8082230524833895754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Orc_Death_3
-      rect:
-        serializedVersion: 2
-        x: 255
-        y: 42
-        width: 10
-        height: 12
-      alignment: 9
-      pivot: {x: 0.33, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: facda70621981c045bb378677d0e1b82
-      internalID: 8470104493075811987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Orc_Death_5
-      rect:
-        serializedVersion: 2
-        x: 355
-        y: 42
-        width: 10
-        height: 12
-      alignment: 9
-      pivot: {x: 0.33, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 534ec38612bed3c4096b2842a5729048
-      internalID: 9064599263267570789
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Orc_Death_6
-      rect:
-        serializedVersion: 2
-        x: 239
-        y: 40
-        width: 13
-        height: 5
-      alignment: 9
-      pivot: {x: 0.33, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a13f674a97b0e1145b0866b7b5c729b7
-      internalID: -805332053335619196
       vertices: []
       indices: 
       edges: []

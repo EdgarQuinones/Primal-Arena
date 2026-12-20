@@ -23,6 +23,8 @@ public class Health : MonoBehaviour
     public int currentHealth => _currentHealth;
     private bool _isAlive = true;
     public bool isAlive => _isAlive;
+    private bool _isHurting = false;
+    public bool isHurting => _isHurting;
 
     private void Awake()
     {
@@ -64,6 +66,11 @@ public class Health : MonoBehaviour
             cc.enabled = false;
         //Debug.Log("Death sprite set");
         Invoke("_Death", deathTimer);
+    }
+
+    public void SetIsHurting(bool isHurting)
+    {
+        _isHurting = isHurting;            
     }
 
     private void _Death()

@@ -1,18 +1,19 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class EnemyCombat : MonoBehaviour
 {
     [SerializeField]
-    private float maxAttackRange = 1.5f, attackCooldown = 1.0f, attackDuration = 0.25f, hitAfterHurtDelay = 0.25f;
-    private float attackFinished;
+    private float maxXAttackRange = 1.5f, maxYAttackRange = 0.5f, attackCooldown = 1.0f, hurtDelay = 0.15f;
     [SerializeField]
     private int damage = 10;
-    private bool canHit = true, _isAttacking = false, tempCanHit = true, readyToHit;
+    private bool _isAttacking = false;
     public bool isAttacking => _isAttacking;
 
     private float nextAttack;
 
-    Health playerHealth;
+    Health playerHealth, enemyHealth;
     EnemyMovement enemyMovement;
     Animator animator;
 
@@ -20,6 +21,7 @@ public class EnemyCombat : MonoBehaviour
     {
         enemyMovement = GetComponent<EnemyMovement>();
         playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
+        enemyHealth = GetComponent<Health>();
         animator = GetComponent<Animator>();
     }
 
@@ -28,44 +30,42 @@ public class EnemyCombat : MonoBehaviour
         if (!playerHealth)
             return;
 
-        _isAttacking = Time.time < attackFinished;
+        if (isAttacking)
+            return;
 
-        readyToHit = (enemyMovement.currentRange <= maxAttackRange
-            && Time.time > nextAttack
-            && canHit
-            && !isAttacking
-            && playerHealth.isAlive);
-    }
-
-    private void FixedUpdate()
-    {
-        if (readyToHit)
-        {
-            attackFinished = Time.time + attackDuration;
-            playerHealth.TakeDamage(damage);
-            nextAttack = Time.time + attackCooldown;
+        if ((enemyMovement.xDistance <= maxXAttackRange && enemyMovement.yDistance <= maxYAttackRange) && Time.time > nextAttack && !enemyHealth.isHurting)
             animator.SetTrigger("Attack1");
-            readyToHit = false;
-        }
     }
 
-    public void CanHit(bool canHit)
+    public void Attack()
     {
-        if (canHit)
+        if (enemyHealth.isHurting)
         {
-            tempCanHit = canHit;
-
-            // Gives the enemy a slight stun after being hit to give 
-            // the player a benifit for hitting the enemy
-            Invoke("_CanHit", hitAfterHurtDelay);
+            //Debug.Log("INTTERUPTED");
+            return;
+        }
+        if (enemyMovement.xDistance > maxXAttackRange || enemyMovement.yDistance > maxYAttackRange)
+        {
+            //Debug.Log("OUT OF RANGE");
             return;
         }
 
-        this.canHit = canHit;
+        playerHealth.TakeDamage(damage);
     }
 
-    private void _CanHit()
+    public void SetIsAttacking(bool isAttacking)
     {
-        canHit = tempCanHit;
+        _isAttacking = isAttacking;
+
+        if (!isAttacking)
+            nextAttack = Time.time + attackCooldown;
+    }
+
+    public void Hurt()
+    {
+        if (Time.time <= nextAttack)
+        {
+            nextAttack += hurtDelay;
+        }
     }
 }

@@ -11,10 +11,12 @@ public class EnemyMovement : MonoBehaviour
     private Health health;
 
     [SerializeField]
-    private float speed = 2.0f, minRange = 1.0f;
+    private float speed = 2.0f, minXRange = 1.4f, minYRange = 0.5f;
 
-    private float _currentRange;
-    public float currentRange => _currentRange;
+    private float _yDistance;
+    public float yDistance => _yDistance;
+    private float _xDistance;
+    public float xDistance => _xDistance;
 
     private void Awake()
     {
@@ -29,33 +31,34 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         // Gets direction of player relative to enemy
-        if (!player)
-            return; 
+        if (!player || !health.isAlive)
+            return;
 
         Vector3 direction = (player.position - transform.position).normalized;
-        _currentRange = (player.position - transform.position).magnitude;
+        _xDistance = Mathf.Abs((player.position - transform.position).x);
+        _yDistance = Mathf.Abs((player.position - transform.position).y);
         moveDirection = direction;
 
         sr.flipX = moveDirection.x < 0;
+        animator.SetBool("isRunning", rb.linearVelocity.magnitude > 0.01);
     }
 
     private void FixedUpdate()
     {
-        if (!player)
-            return;
-
-        if (enemyCombat.isAttacking || !health.isAlive)
+        if (!player || !health.isAlive)
         {
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
         // Moves enemy toward player
-        if (_currentRange >= minRange)
+        if (!enemyCombat.isAttacking && (xDistance > minXRange || yDistance > minYRange))
+        {
             rb.linearVelocity = moveDirection * speed;
-        else
+        } else
+        {
             rb.linearVelocity = Vector2.zero;
+        }
 
-        animator.SetBool("isRunning", rb.linearVelocity.magnitude > 0.01);
     }
 }

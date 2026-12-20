@@ -313,11 +313,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   damage: 35
-  attackDuration: 0.35
-  attackCooldown: 0.4
+  attackCooldown: 0.25
   attackHeight: 0.17
-  radius: 0.84
-  offset: 0.56
+  radiusAttack1: 0.75
+  radiusAttack2: 1
+  offsetAttack1: 1
+  offsetAttack2: 1
 --- !u!114 &3709749084338486617
 MonoBehaviour:
   m_ObjectHideFlags: 0

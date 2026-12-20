@@ -189,7 +189,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 2
-  minRange: 1.2
+  minXRange: 1.4
+  minYRange: 0.5
 --- !u!114 &3713700313736912520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,10 +203,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e594fca965df784783a9b008583c820, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxAttackRange: 1.5
-  attackCooldown: 1
-  attackDuration: 0.25
-  hitAfterHurtDelay: 0.25
+  maxXAttackRange: 1.5
+  maxYAttackRange: 0.5
+  attackCooldown: 0.5
+  hurtDelay: 0.15
   damage: 10
 --- !u!95 &8922634298353984836
 Animator:

@@ -32,8 +32,11 @@ public class PlayerMovement : MonoBehaviour
     
     private void FixedUpdate()
     {
-        if (!health.isAlive)
+        if (!health.isAlive || health.isHurting)
+        {
+            rb.linearVelocity = Vector2.zero;
             return;
+        }
 
         rb.linearVelocity = moveInput * speed;
     }
@@ -41,10 +44,8 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         if (!health.isAlive)
-        {
-            rb.linearVelocity = Vector2.zero;
             return;
-        }
+   
 
         // If mouse position is on left side of player,
         // flip sprite, otherwise keep original sprite
@@ -54,3 +55,4 @@ public class PlayerMovement : MonoBehaviour
         animator.SetBool("isRunning", rb.linearVelocity.magnitude > 0.01);
     }
 }
+    

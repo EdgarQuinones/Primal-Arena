@@ -10,52 +10,66 @@ public class PlayerCombat : MonoBehaviour
     private Rigidbody2D rb;
     private Health health;
 
+    public static bool canReceiveInput = true;
+    public static bool inputReceived = false;
+
+    private static PlayerCombat Instance;
+
     // Ability stats
     [Header("Attack Stats")]
     [SerializeField]
     private int damage = 35;
     [SerializeField]
-    private float attackDuration = 0.35f, attackCooldown = 1.0f, attackHeight = 0.2f, radius = 0.75f, offset = 1.0f;
-
-    private float nextAttack, attackFinished;
-    private bool _isAttacking = false;
-    public bool isAttacking => _isAttacking;
-    private bool canHit = true;
+    private float attackCooldown = 1.0f, attackHeight = 0.2f, 
+        radiusAttack1 = 0.75f, radiusAttack2 = 1,
+        offsetAttack1 = 1.0f, offsetAttack2 = 1.25f;
+    public static bool isAttacking = false;
+    private float nextAttack;
 
 
 
     private void Awake()
     {
+        Instance = this;
         playerFollowMouse = GetComponent<PlayerFollowMouse>();
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
     }
 
-    private void Update()
-    {
-        // Used to prevent movement while player is attacking
-        _isAttacking = Time.time < attackFinished;
-    }
-
     // Called every time player presses M1
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || Time.time < nextAttack || !canHit || !health.isAlive)
+        Debug.Log("M1 pressed, canReceiveInput: " + canReceiveInput);
+        if (!context.performed  || !canReceiveInput)
             return;
-  
-        attackFinished = Time.time + attackDuration;
 
-        rb.linearVelocity = Vector2.zero;
-        animator.SetTrigger("Attack1");
+        inputReceived = true;
+        canReceiveInput = false;
+    }
+
+    public static void SetIsAttacking(bool _isAttacking)
+    {
+        isAttacking = _isAttacking;
+
+        if (!isAttacking)
+        {
+            Instance.nextAttack = Time.time + Instance.attackCooldown;
+            canReceiveInput = true;
+            inputReceived = false;
+        }
+    }
+
+    // Basic attack
+    public void AttackOne()
+    {
+        if (health.isHurting)
+            return;
 
         // Tracks every single enemy that was in the collider on the frame
         // that the player attacked
-        Collider2D[] currentEnemies = Physics2D.OverlapCircleAll(
-          getAttackPoint(),
-          radius,
-          enemyLayer);
-        
+        Collider2D[] currentEnemies = GetEnemies(radiusAttack1, offsetAttack1);
+
         foreach (Collider2D enemy in currentEnemies)
         {
             //Debug.Log("Enemy Hit!");
@@ -63,13 +77,43 @@ public class PlayerCombat : MonoBehaviour
 
             enemyHealth.TakeDamage(damage);
         }
-
         nextAttack = Time.time + attackCooldown;
+    }
+
+    // Attack with knockback and larger radius
+    public void AttackTwo()
+    {
+        if (health.isHurting)
+            return;
+
+        // Tracks every single enemy that was in the collider on the frame
+        // that the player attacked
+        Collider2D[]  currentEnemies = GetEnemies(radiusAttack2, offsetAttack2);
+
+        // Knock back every enemy
+        foreach (Collider2D enemy in currentEnemies)
+        {
+            //Debug.Log("Enemy Hit!");
+            Health enemyHealth = enemy.GetComponent<Health>();
+            EnemyMovement enemyMovement = enemy.GetComponent<EnemyMovement>();
+
+            enemyHealth.TakeDamage(damage);
+        }
+        nextAttack = Time.time + attackCooldown;
+    }
+
+    // Allows different attacks to have different offsets and radius
+    private Collider2D[] GetEnemies(float radius, float offset)
+    {
+        return Physics2D.OverlapCircleAll(
+          getAttackPoint(offset),
+          radius,
+          enemyLayer);
     }
 
     // Gets the location the attack will be, based on the last direction the player faced,
     // and some tweaking variables 
-    private Vector2 getAttackPoint()
+    private Vector2 getAttackPoint(float offset)
     {
         return (Vector2)transform.position + (offset * (new Vector2(playerFollowMouse.lastDirection.x, attackHeight)));
     }
@@ -85,9 +129,4 @@ public class PlayerCombat : MonoBehaviour
     //        getAttackPoint(),
     //        radius);
     //}
-
-    public void CanHit(bool canHit)
-    {
-        this.canHit = canHit;
-    }
 }
