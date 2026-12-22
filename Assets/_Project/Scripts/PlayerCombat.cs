@@ -10,8 +10,7 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(Health))]
 public class PlayerCombat : MonoBehaviour
 {
-    [SerializeField]
-    private LayerMask enemyLayer;
+    [SerializeField] private LayerMask enemyLayer;
     PlayerFollowMouse playerFollowMouse;
     private Animator animator;
     private Rigidbody2D rb;

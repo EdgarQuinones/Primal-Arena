@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a42fd5864028adc48ba80edc7ca3583d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 400
+  _maxHealth: 150
   deathSprite: {fileID: 2861301795316191326, guid: 61713dacf39091d42940debdec3ab57d, type: 3}
   deathTimer: 1
 --- !u!114 &1954330463996624828
@@ -147,11 +147,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e594fca965df784783a9b008583c820, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  maxXAttackRange: 2.2
+  maxXAttackRange: 2.3
   maxYAttackRange: 0.5
   attackCooldown: 0.75
   hurtDelay: 0.05
-  damage: 20
+  windupDuration: 0.05
+  damage: 15
 --- !u!114 &7806368046770099029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,8 +165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fc30013720e35346849d4ec5ea2f2e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  speed: 3
-  minXRange: 1.8
+  speed: 1.5
+  minXRange: 1.5
   minYRange: 0.4
 --- !u!50 &2028701130113344497
 Rigidbody2D:
