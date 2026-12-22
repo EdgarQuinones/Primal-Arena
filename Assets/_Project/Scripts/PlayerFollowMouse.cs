@@ -17,6 +17,8 @@ public class PlayerFollowMouse : MonoBehaviour
     // WASD is used for movement
     public void OnLook(InputAction.CallbackContext context)
     {
+        if (!mainCam)
+            return;
         Vector2 mousePos = mainCam.ScreenToWorldPoint(context.ReadValue<Vector2>());
         _lastDirection = (mousePos - ((Vector2)transform.position)).normalized;
     }

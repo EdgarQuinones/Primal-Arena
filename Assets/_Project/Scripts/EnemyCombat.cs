@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 public class EnemyCombat : MonoBehaviour
 {
@@ -30,7 +28,7 @@ public class EnemyCombat : MonoBehaviour
         if (!playerHealth)
             return;
 
-        if (isAttacking)
+        if (isAttacking || enemyHealth.isHurting)
             return;
 
         if ((enemyMovement.xDistance <= maxXAttackRange && enemyMovement.yDistance <= maxYAttackRange) && Time.time > nextAttack && !enemyHealth.isHurting)
@@ -39,17 +37,10 @@ public class EnemyCombat : MonoBehaviour
 
     public void Attack()
     {
-        if (enemyHealth.isHurting)
-        {
-            //Debug.Log("INTTERUPTED");
+        if (enemyHealth.isHurting || enemyMovement.xDistance > maxXAttackRange || enemyMovement.yDistance > maxYAttackRange)
             return;
-        }
-        if (enemyMovement.xDistance > maxXAttackRange || enemyMovement.yDistance > maxYAttackRange)
-        {
-            //Debug.Log("OUT OF RANGE");
-            return;
-        }
 
+        SoundManager.PlaySound(SoundType.METALSOUND, 1f);
         playerHealth.TakeDamage(damage);
     }
 

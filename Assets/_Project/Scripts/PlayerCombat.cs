@@ -1,6 +1,13 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
+[RequireComponent(typeof(PlayerFollowMouse))]
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Health))]
 public class PlayerCombat : MonoBehaviour
 {
     [SerializeField]
@@ -35,29 +42,31 @@ public class PlayerCombat : MonoBehaviour
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
+        nextAttack = Time.time + attackCooldown;
     }
 
     // Called every time player presses M1
     public void OnAttack(InputAction.CallbackContext context)
     {
-        Debug.Log("M1 pressed, canReceiveInput: " + canReceiveInput);
-        if (!context.performed  || !canReceiveInput)
+        if (!context.performed)
+            return; 
+
+        if (!canReceiveInput || Time.time < nextAttack || GameManager.isPaused || health.isHurting)
             return;
 
         inputReceived = true;
         canReceiveInput = false;
     }
 
-    public static void SetIsAttacking(bool _isAttacking)
+    public void SetIsAttacking(bool attacking)
     {
-        isAttacking = _isAttacking;
-
-        if (!isAttacking)
+        if (isAttacking && !attacking)
         {
-            Instance.nextAttack = Time.time + Instance.attackCooldown;
+            nextAttack = Time.time + attackCooldown;
             canReceiveInput = true;
-            inputReceived = false;
         }
+
+        isAttacking = attacking;
     }
 
     // Basic attack
@@ -70,6 +79,9 @@ public class PlayerCombat : MonoBehaviour
         // that the player attacked
         Collider2D[] currentEnemies = GetEnemies(radiusAttack1, offsetAttack1);
 
+        if (currentEnemies.Length != 0)
+            SoundManager.PlaySound(SoundType.METALSOUND, 1f);
+
         foreach (Collider2D enemy in currentEnemies)
         {
             //Debug.Log("Enemy Hit!");
@@ -77,7 +89,6 @@ public class PlayerCombat : MonoBehaviour
 
             enemyHealth.TakeDamage(damage);
         }
-        nextAttack = Time.time + attackCooldown;
     }
 
     // Attack with knockback and larger radius
@@ -90,6 +101,9 @@ public class PlayerCombat : MonoBehaviour
         // that the player attacked
         Collider2D[]  currentEnemies = GetEnemies(radiusAttack2, offsetAttack2);
 
+        if (currentEnemies.Length != 0)
+            SoundManager.PlaySound(SoundType.METALSOUND, 1f);
+
         // Knock back every enemy
         foreach (Collider2D enemy in currentEnemies)
         {
@@ -99,7 +113,6 @@ public class PlayerCombat : MonoBehaviour
 
             enemyHealth.TakeDamage(damage);
         }
-        nextAttack = Time.time + attackCooldown;
     }
 
     // Allows different attacks to have different offsets and radius

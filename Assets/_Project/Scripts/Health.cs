@@ -3,10 +3,14 @@ using System.Collections;
 using UnityEngine.UIElements;
 using UnityEngine.XR;
 
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteRenderer))]
 public class Health : MonoBehaviour
 {
     [SerializeField]
-    private int MaxHealth = 100;
+    private int _maxHealth = 100;
+    public int maxHealth => _maxHealth;
     Animator animator;
     [SerializeField]
     private Sprite deathSprite;
@@ -28,7 +32,7 @@ public class Health : MonoBehaviour
 
     private void Awake()
     {
-        _currentHealth = MaxHealth;
+        _currentHealth = _maxHealth;
         sr = GetComponent<SpriteRenderer>();
         originalColor = sr.color;
         animator = GetComponent<Animator>();
@@ -64,7 +68,6 @@ public class Health : MonoBehaviour
         sr.sprite = deathSprite;
         if (gameObject.tag == "Enemy")
             cc.enabled = false;
-        //Debug.Log("Death sprite set");
         Invoke("_Death", deathTimer);
     }
 

@@ -6,6 +6,8 @@ public class OnEnemyHurt : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         animator.GetComponent<Health>().SetIsHurting(true);
+        animator.GetComponent<EnemyCombat>().SetIsAttacking(false);
+        animator.ResetTrigger("Attack1");
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks

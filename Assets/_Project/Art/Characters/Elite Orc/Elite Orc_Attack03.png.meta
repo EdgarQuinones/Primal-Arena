@@ -143,12 +143,12 @@ TextureImporter:
       name: Elite Orc_Attack03_0
       rect:
         serializedVersion: 2
-        x: 41
-        y: 42
-        width: 30
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 42
+        y: 43
+        width: 28
+        height: 23
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,12 +165,12 @@ TextureImporter:
       name: Elite Orc_Attack03_1
       rect:
         serializedVersion: 2
-        x: 139
-        y: 47
-        width: 22
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 140
+        y: 48
+        width: 20
+        height: 28
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -187,12 +187,12 @@ TextureImporter:
       name: Elite Orc_Attack03_2
       rect:
         serializedVersion: 2
-        x: 236
-        y: 48
-        width: 24
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 237
+        y: 49
+        width: 22
+        height: 34
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -209,12 +209,12 @@ TextureImporter:
       name: Elite Orc_Attack03_3
       rect:
         serializedVersion: 2
-        x: 331
-        y: 49
-        width: 30
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 332
+        y: 50
+        width: 28
+        height: 30
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,12 +231,12 @@ TextureImporter:
       name: Elite Orc_Attack03_4
       rect:
         serializedVersion: 2
-        x: 444
-        y: 39
-        width: 38
-        height: 47
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 445
+        y: 40
+        width: 36
+        height: 45
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -253,12 +253,12 @@ TextureImporter:
       name: Elite Orc_Attack03_5
       rect:
         serializedVersion: 2
-        x: 544
-        y: 38
-        width: 41
-        height: 45
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 545
+        y: 39
+        width: 39
+        height: 43
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -275,12 +275,12 @@ TextureImporter:
       name: Elite Orc_Attack03_6
       rect:
         serializedVersion: 2
-        x: 644
-        y: 38
-        width: 41
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 645
+        y: 39
+        width: 39
+        height: 21
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -297,12 +297,12 @@ TextureImporter:
       name: Elite Orc_Attack03_7
       rect:
         serializedVersion: 2
-        x: 742
-        y: 39
-        width: 30
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 743
+        y: 40
+        width: 28
+        height: 24
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -319,12 +319,12 @@ TextureImporter:
       name: Elite Orc_Attack03_8
       rect:
         serializedVersion: 2
-        x: 842
-        y: 39
-        width: 30
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 843
+        y: 40
+        width: 28
+        height: 24
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -341,12 +341,12 @@ TextureImporter:
       name: Elite Orc_Attack03_9
       rect:
         serializedVersion: 2
-        x: 475
-        y: 40
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 476
+        y: 41
+        width: 7
+        height: 4
+      alignment: 9
+      pivot: {x: 0.345, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -363,7 +363,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f65689c3c45ccb041864b270795f6eae
     internalID: 0
     vertices: []
     indices: 
@@ -371,7 +371,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.3449999988079071,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Elite Orc_Attack03_0: -8820243630173010489
       Elite Orc_Attack03_1: -8699527261998778926

@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Health))]
+[RequireComponent(typeof(PlayerCombat))]
+[RequireComponent(typeof(PlayerFollowMouse))]
 public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody2D rb;
@@ -43,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (!health.isAlive)
+        if (!health.isAlive || GameManager.isPaused)
             return;
    
 

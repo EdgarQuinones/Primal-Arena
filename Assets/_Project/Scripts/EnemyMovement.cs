@@ -1,5 +1,9 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Health))]
 public class EnemyMovement : MonoBehaviour
 {
     private Rigidbody2D rb;

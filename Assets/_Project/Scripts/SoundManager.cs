@@ -9,7 +9,9 @@ public enum SoundType
     DEATHKNIGHT,
     DEATHORC,
     FOOTSTEP,
-    WARHORN
+    WARHORN,
+    FIRESLASH,
+    METALSOUND
 }
 
 [RequireComponent(typeof(AudioSource))]

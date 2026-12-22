@@ -88,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9150489477472823759, guid: 5fe2e767cc4f0fc4aa22c9098d35dc81, type: 3}
+  m_Sprite: {fileID: -9150489477472823759, guid: 3b3b3758dfb57834d8e2dabdbe0a05e9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -97,7 +97,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!50 &105451002457125850
 Rigidbody2D:
   serializedVersion: 5
@@ -137,8 +137,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a42fd5864028adc48ba80edc7ca3583d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  MaxHealth: 100
-  deathSprite: {fileID: -8082230524833895754, guid: 722d722a63024b74fadfb6fb14ba64aa, type: 3}
+  _maxHealth: 100
+  deathSprite: {fileID: -8082230524833895754, guid: 1dacadc54f126aa41ab3e3ce2cdabf4f, type: 3}
   deathTimer: 1
 --- !u!58 &3291323964890850169
 CircleCollider2D:
@@ -174,8 +174,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.081243336, y: 0.08684677}
-  m_Radius: 0.54202265
+  m_Offset: {x: -0.060103714, y: 0.49319363}
+  m_Radius: 0.54672
 --- !u!114 &5939433796627317699
 MonoBehaviour:
   m_ObjectHideFlags: 0

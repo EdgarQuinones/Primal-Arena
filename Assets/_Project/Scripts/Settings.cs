@@ -15,41 +15,41 @@ public class Settings : MonoBehaviour
 
     public void MainMenu()
     {
-        DontDestroyOnLoad(transform.gameObject);
         SceneManager.LoadScene("MainMenu");
     }
 
+
+    // Log is used as sound is measured logarithmically rather than linearlly
     public void UpdateMasterVolume(float volume)
     {
-        audioMixer.SetFloat("Master", volume);
+        audioMixer.SetFloat("Master", Mathf.Log10(volume) * 20f);
     }
-
     public void UpdateMusicVolume(float volume)
     {
-        audioMixer.SetFloat("Music", volume);
+        audioMixer.SetFloat("Music", Mathf.Log10(volume) * 20f);
     }
-
     public void UpdateSFXVolume(float volume)
     {
-        audioMixer.SetFloat("SFX", volume);
+        audioMixer.SetFloat("SFX", Mathf.Log10(volume) * 20f);
     }
 
     public void SaveVolume()
     {
-        audioMixer.GetFloat("Master", out float masterVolume);
-        PlayerPrefs.SetFloat("MasterVolume", masterVolume);
+        PlayerPrefs.SetFloat("MasterVolume", masterSlider.value);
+        PlayerPrefs.SetFloat("MusicVolume", musicSlider.value);
+        PlayerPrefs.SetFloat("SFXVolume", SFXSlider.value);
 
-        audioMixer.GetFloat("Music", out float musicVolume);
-        PlayerPrefs.SetFloat("MusicVolume", musicVolume);
-
-        audioMixer.GetFloat("SFX", out float SFXVolume);
-        PlayerPrefs.SetFloat("SFXVolume", SFXVolume);
+        PlayerPrefs.Save();
     }
 
     public void LoadVolume()
     {
-        masterSlider.value = PlayerPrefs.GetFloat("MasterVolume");
-        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume");
-        SFXSlider.value = PlayerPrefs.GetFloat("SFXVolume");
+        masterSlider.value = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        SFXSlider.value = PlayerPrefs.GetFloat("SFXVolume", 1f);
+
+        UpdateMasterVolume(masterSlider.value);
+        UpdateMusicVolume(musicSlider.value);
+        UpdateSFXVolume(SFXSlider.value);
     }
 }

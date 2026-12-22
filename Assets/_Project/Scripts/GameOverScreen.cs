@@ -4,8 +4,22 @@ using UnityEngine.UI;
 
 public class GameOverScreen : MonoBehaviour
 {
-    public void Setup()
+    [SerializeField] private TextMeshProUGUI gameResultText;
+    [SerializeField] private GameObject gameOverPanel;
+
+    public void Setup(bool win)
     {
-        gameObject.SetActive(true);
+        gameOverPanel.SetActive(true);
+        
+        if (win)
+        {
+            gameResultText.color = Color.green;
+            gameResultText.text = "You Win!";
+        }
+        else
+        {
+            gameResultText.color = Color.red;
+            gameResultText.text = "Game Over";
+        }
     }
 }

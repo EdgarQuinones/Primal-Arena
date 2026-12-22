@@ -756,6 +756,7 @@ GameObject:
   - component: {fileID: 459042258}
   - component: {fileID: 459042257}
   - component: {fileID: 459042256}
+  - component: {fileID: 459042259}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -889,6 +890,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 459042254}
   m_CullTransparentMesh: 1
+--- !u!114 &459042259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459042254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a819219dcf1f35645b60fd6a5ccc2998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
 --- !u!1 &498733670
 GameObject:
   m_ObjectHideFlags: 0
@@ -1119,10 +1132,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 981210888}
   m_HandleRect: {fileID: 49417963}
   m_Direction: 0
-  m_MinValue: -80
-  m_MaxValue: 0
+  m_MinValue: 0.0001
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -2057,10 +2070,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 370076583}
   m_HandleRect: {fileID: 425083246}
   m_Direction: 0
-  m_MinValue: -80
-  m_MaxValue: 0
+  m_MinValue: 0.0001
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -2601,10 +2614,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 498733671}
   m_HandleRect: {fileID: 1966518560}
   m_Direction: 0
-  m_MinValue: -80
-  m_MaxValue: 0
+  m_MinValue: 0.0001
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:

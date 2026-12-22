@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 5909819668822746812}
   - component: {fileID: 4425941705418170114}
   - component: {fileID: 6876092289950350396}
+  - component: {fileID: 4224265253279441306}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -90,7 +91,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3858063850402955622, guid: eb6dab1c6dc46bf41aea67ed630a55fe, type: 3}
+  m_Sprite: {fileID: -3858063850402955622, guid: 65fd80a809e79fd408794441e7792412, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -99,7 +100,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!114 &2859465958511261114
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,6 +251,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: aef823a3-7c2c-40e4-87f4-7ad771d88dec
     m_ActionName: Player/MousePosition
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: OnPause
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 39b22fca-5870-457a-bb6d-902bebf3237d
+    m_ActionName: 'Player/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -294,8 +311,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a42fd5864028adc48ba80edc7ca3583d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  MaxHealth: 100
-  deathSprite: {fileID: 4699135063730355073, guid: e6321fc650327254eb3adc0e9267916c, type: 3}
+  _maxHealth: 100
+  deathSprite: {fileID: 4699135063730355073, guid: ab824b4d433a86940907f71a917ff366, type: 3}
   deathTimer: 1
 --- !u!114 &8159728962730049786
 MonoBehaviour:
@@ -365,17 +382,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.055661395, y: 0.033020496}
+  m_Offset: {x: 0.031203121, y: 0.53459275}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.38, y: 0.5}
-    oldSize: {x: 1.7333333, y: 1.4}
+    pivot: {x: 0.345, y: 0}
+    oldSize: {x: 1.7333333, y: 1.2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.60534894, y: 0.990276}
+  m_Size: {x: 0.5100782, y: 1.0070884}
   m_EdgeRadius: 0
 --- !u!95 &4425941705418170114
 Animator:
@@ -409,5 +426,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 751c023236765d7448eef323c3b224a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &4224265253279441306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2599815014134044644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9c321fdc4a0417449646935640f0502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
