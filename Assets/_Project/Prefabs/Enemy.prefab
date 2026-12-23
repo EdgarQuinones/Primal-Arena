@@ -188,7 +188,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fc30013720e35346849d4ec5ea2f2e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 2
+  Xspeed: 1.8
+  Yspeed: 2.5
   minXRange: 1.4
   minYRange: 0.5
 --- !u!114 &3713700313736912520
@@ -207,7 +208,7 @@ MonoBehaviour:
   maxYAttackRange: 0.5
   attackCooldown: 0.5
   hurtDelay: 0.15
-  windupDuration: 0.5
+  windupDuration: 0.75
   radius: 0.75
   offset: 0.75
   yHeight: 0.55
@@ -215,6 +216,9 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  attackVisual: {fileID: 0}
+  showsAttack: 0
+  unstoppable: 0
 --- !u!95 &8922634298353984836
 Animator:
   serializedVersion: 7

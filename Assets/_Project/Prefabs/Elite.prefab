@@ -226,7 +226,7 @@ MonoBehaviour:
   attack1Radius: 0.75
   attack1Offset: 0.8
   attack1YHeight: 0.9
-  attack1WindupDuration: 0.05
+  attack1WindupDuration: 0.15
   attack1IsUnstoppable: 0
   attack1IsVisible: 0
   attack2Damage: 25
@@ -240,7 +240,7 @@ MonoBehaviour:
   attack3Radius: 1.54
   attack3Offset: 1
   attack3YHeight: 0.9
-  attack3WindupDuration: 0
+  attack3WindupDuration: 0.05
   attack3IsUnstoppable: 1
   attack3IsVisible: 1
   attack3LungeDistance: 1.5

@@ -14,7 +14,6 @@ public class PlayerMovement : MonoBehaviour
     private SpriteRenderer sr;
     private PlayerFollowMouse playerFollowMouse;
     private Animator animator;
-    private PlayerCombat playerCombat;
     private Health health;
 
     [SerializeField]
@@ -26,7 +25,6 @@ public class PlayerMovement : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         playerFollowMouse = GetComponent<PlayerFollowMouse>();
         animator = GetComponent<Animator>();
-        playerCombat = GetComponent<PlayerCombat>();
         health = GetComponent<Health>();
     }
 
@@ -61,7 +59,8 @@ public class PlayerMovement : MonoBehaviour
 
         // If mouse position is on left side of player,
         // flip sprite, otherwise keep original sprite
-        sr.flipX = playerFollowMouse.lastDirection.x < 0;
+        if (!PlayerCombat.isAttacking)
+            sr.flipX = playerFollowMouse.lastDirection.x < 0;
 
         // If moving, set running animation to true
         animator.SetBool("isRunning", rb.linearVelocity.magnitude > 0.01);

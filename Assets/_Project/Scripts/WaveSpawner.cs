@@ -15,6 +15,7 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private Wave[] waves;
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private Animator sittingBoss;
+    [SerializeField] private float healthHealedPerWave = 0.10f;
 
     private Wave currentWave;
     private int currentWaveNumber = 0;
@@ -24,11 +25,13 @@ public class WaveSpawner : MonoBehaviour
     public int wavesSurvived => _wavesSurvived;
     bool lastWave = false;
     private int enemiesRemainingToSpawn;
+    private Health playerHealth;
 
     private void Start()
     {
         currentWave = waves[currentWaveNumber];
         enemiesRemainingToSpawn = currentWave.numOfEnemies;
+        playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
     }
 
     private void Update()
@@ -77,6 +80,9 @@ public class WaveSpawner : MonoBehaviour
         if (enemiesRemainingToSpawn == currentWave.numOfEnemies)
         {
             SoundManager.PlaySound(SoundType.WARHORN);
+
+            // Heal player 10% health per wave survived
+            playerHealth.HealPercentage(healthHealedPerWave);
 
             if (lastWave)
             {

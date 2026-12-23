@@ -6186,9 +6186,189 @@ PrefabInstance:
       propertyPath: sittingBoss
       value: 
       objectReference: {fileID: 7919877137907000151}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: healthHealedPerWave
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[2].waveName
+      value: Wave 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[3].waveName
+      value: Wave 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[4].waveName
+      value: Final Wave
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[1].numOfEnemies
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[2].numOfEnemies
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[3].numOfEnemies
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[4].numOfEnemies
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[1].spawnInterval
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[2].spawnInterval
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[3].spawnInterval
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[4].spawnInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[1].typeOfEnemies.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[2].typeOfEnemies.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[3].typeOfEnemies.Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: waves.Array.data[4].typeOfEnemies.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[1].typeOfEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[1].typeOfEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[1].typeOfEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[1].typeOfEnemies.Array.data[4]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[2].typeOfEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[2].typeOfEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[2].typeOfEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[2].typeOfEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1900858304783165867, guid: b6836cc41d52b404faa2ab81bd091601, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[2].typeOfEnemies.Array.data[4]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[5]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[6]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[7]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[8]'
+      value: 
+      objectReference: {fileID: 1900858304783165867, guid: b6836cc41d52b404faa2ab81bd091601, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[9]'
+      value: 
+      objectReference: {fileID: 1900858304783165867, guid: b6836cc41d52b404faa2ab81bd091601, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 447199594689957312, guid: 5be41458394a4db4b9563d8ec8c29091, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[4]'
+      value: 
+      objectReference: {fileID: 6179295618978204290, guid: 9d50cecf202578e449cc78b5f47e270c, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[5]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[6]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[7]'
+      value: 
+      objectReference: {fileID: 6118508400389476017, guid: 85b257c96f86a3249925a11fb7f256f2, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[8]'
+      value: 
+      objectReference: {fileID: 1900858304783165867, guid: b6836cc41d52b404faa2ab81bd091601, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[4].typeOfEnemies.Array.data[9]'
+      value: 
+      objectReference: {fileID: 1900858304783165867, guid: b6836cc41d52b404faa2ab81bd091601, type: 3}
+    - target: {fileID: 3863923219680699150, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
+      propertyPath: 'waves.Array.data[3].typeOfEnemies.Array.data[10]'
+      value: 
+      objectReference: {fileID: 1900858304783165867, guid: b6836cc41d52b404faa2ab81bd091601, type: 3}
     - target: {fileID: 6703752474505993558, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.6998
+      value: -5.96
       objectReference: {fileID: 0}
     - target: {fileID: 6703752474505993558, guid: 70b339e17f96082439c641a63f0ed2b8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7596,46 +7776,6 @@ PrefabInstance:
     - target: {fileID: 7067820464800890699, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack1Height
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack1Offset
-      value: 0.76
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack1Radius
-      value: 0.84
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack2Damage
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack2Height
-      value: 0.58
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack2Offset
-      value: 1.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack2Radius
-      value: 1.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: attack2radius
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: _attack1Cooldown
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8159728962730049786, guid: 3dad0832f6d621840832d8f581b702cd, type: 3}
-      propertyPath: _attack2Cooldown
-      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

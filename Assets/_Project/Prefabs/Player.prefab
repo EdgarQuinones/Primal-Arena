@@ -346,14 +346,16 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
-  damage: 35
+  attack1Damage: 35
   _attack1Cooldown: 1
-  _attack2Cooldown: 2
-  attackHeight: 0.17
-  radiusAttack1: 0.75
-  radiusAttack2: 1
-  offsetAttack1: 1
-  offsetAttack2: 1
+  attack1Height: 0.8
+  attack1Radius: 0.84
+  attack1Offset: 0.76
+  attack2Damage: 50
+  _attack2Cooldown: 3
+  attack2Height: 0.58
+  attack2Radius: 1.02
+  attack2Offset: 1.25
 --- !u!114 &3709749084338486617
 MonoBehaviour:
   m_ObjectHideFlags: 0

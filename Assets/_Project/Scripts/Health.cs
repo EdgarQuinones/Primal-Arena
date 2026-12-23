@@ -42,6 +42,22 @@ public class Health : MonoBehaviour
             cc = GetComponent<CircleCollider2D>();
     }
 
+    public void HealFlat(int amt)
+    {
+        if (!isAlive)
+            return;
+
+        _currentHealth = Mathf.Min(maxHealth, _currentHealth + amt);
+    }
+
+    public void HealPercentage(float amt)
+    {
+        if (!isAlive)
+            return;
+    
+        _currentHealth = Mathf.RoundToInt(Mathf.Min(maxHealth, _currentHealth + (maxHealth * amt)));
+    }
+
     public void TakeDamage(int dmg)
     {
         if (!isAlive)
