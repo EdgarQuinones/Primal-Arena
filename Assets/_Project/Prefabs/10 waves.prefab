@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 6703752474505993558}
   - component: {fileID: 3863923219680699150}
   m_Layer: 0
-  m_Name: WaveSpawner
+  m_Name: 10 waves
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -99,16 +99,20 @@ public class PlayerCombat : MonoBehaviour
         if (health.isHurting)
             return;
 
+        //Debug.Log("Attack1");
+
         // Tracks every single enemy that was in the collider on the frame
         // that the player attacked
         Collider2D[] currentEnemies = GetEnemies(getAttackPoint(attack1Offset, attack1Height), attack1Radius);
 
         if (currentEnemies.Length != 0)
+        {
             SoundManager.PlaySound(SoundType.METALSOUND, 1f);
+        }
 
         foreach (Collider2D enemy in currentEnemies)
         {
-            //Debug.Log("Enemy Hit!");
+            //Debug.Log("Enemy Hit by ability 1!");
             Health enemyHealth = enemy.GetComponent<Health>();
 
             enemyHealth.TakeDamage(attack1Damage);
@@ -136,14 +140,15 @@ public class PlayerCombat : MonoBehaviour
         Collider2D[] currentEnemies = GetEnemies(getAttackPoint(attack2Offset, attack2Height), attack2Radius);
 
         if (currentEnemies.Length != 0)
+        {
             SoundManager.PlaySound(SoundType.METALSOUND, 0.5f);
+        }
 
         // Knock back every enemy
         foreach (Collider2D enemy in currentEnemies)
         {
             //Debug.Log("Enemy Hit!");
             Health enemyHealth = enemy.GetComponent<Health>();
-            EnemyMovement enemyMovement = enemy.GetComponent<EnemyMovement>();
 
             enemyHealth.TakeDamage(attack2Damage);
         }

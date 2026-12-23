@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a42fd5864028adc48ba80edc7ca3583d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 800
+  _maxHealth: 100
   deathSprite: {fileID: 2861301795316191326, guid: 61713dacf39091d42940debdec3ab57d, type: 3}
   deathTimer: 1
 --- !u!50 &2028701130113344497
@@ -229,6 +229,7 @@ MonoBehaviour:
   attack1WindupDuration: 0.15
   attack1IsUnstoppable: 0
   attack1IsVisible: 0
+  attack1Cooldown: 1
   attack2Damage: 25
   attack2Radius: 2
   attack2Offset: 0
@@ -236,16 +237,18 @@ MonoBehaviour:
   attack2WindupDuration: 0.45
   attack2IsUnstoppable: 1
   attack2IsVisible: 1
-  attack3Damage: 50
+  attack2Cooldown: 4
+  attack3Damage: 5
   attack3Radius: 1.54
   attack3Offset: 1
   attack3YHeight: 0.9
   attack3WindupDuration: 0.05
   attack3IsUnstoppable: 1
   attack3IsVisible: 1
-  attack3LungeDistance: 1.5
+  attack3LungeDistance: 2
   attack3LungeDuration: 0.3
-  attack3JumpHeight: 0.8
+  attack3JumpHeight: 0
+  attack3Cooldown: 5
   playerLayer:
     serializedVersion: 2
     m_Bits: 64

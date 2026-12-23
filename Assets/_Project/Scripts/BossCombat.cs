@@ -13,6 +13,8 @@ public class BossCombat : MonoBehaviour
     [SerializeField]
     private bool attack1IsUnstoppable = false,
         attack1IsVisible = false;
+    [SerializeField] private float attack1Cooldown = 1.5f;
+    private float attack1Next;
 
     [Header("Attack 2")]
     [SerializeField] private int attack2Damage = 10;
@@ -23,6 +25,8 @@ public class BossCombat : MonoBehaviour
     [SerializeField]
     private bool attack2IsUnstoppable = true,
         attack2IsVisible = false;
+    [SerializeField] private float attack2Cooldown = 4f;
+    private float attack2Next;
 
     [Header("Attack 3")]
     [SerializeField] private int attack3Damage = 40;
@@ -37,6 +41,8 @@ public class BossCombat : MonoBehaviour
     private float attack3LungeDistance = 1.5f,
     attack3LungeDuration = 0.3f,
     attack3JumpHeight = 0.8f;
+    [SerializeField] private float attack3Cooldown = 9f;
+    private float attack3Next;
 
     [Header("Components")]
     [SerializeField] private LayerMask playerLayer;
@@ -72,10 +78,12 @@ public class BossCombat : MonoBehaviour
 
     private void Update()
     {
+        animator.SetBool("canAttack1", Time.time >= attack1Next);
+        animator.SetBool("canAttack2", Time.time >= attack2Next);
+        animator.SetBool("canAttack3", Time.time >= attack3Next);
+
         if (isAttacking)
             return;
-
-        attackDirection = (Vector2)(player.position - transform.position).normalized;
     }
 
     public void Attack1()
@@ -101,6 +109,8 @@ public class BossCombat : MonoBehaviour
         if (lungeCoroutine != null)
             return;
 
+        attackDirection = ((Vector2)player.position - rb.position).normalized;
+
         HideAttack();
         lungeCoroutine = StartCoroutine(Lunge());
     }
@@ -108,7 +118,6 @@ public class BossCombat : MonoBehaviour
     private IEnumerator Lunge()
     {
         Vector2 startPosition = rb.position;
-
         Vector2 targetPosition = startPosition
             + attackDirection * attack3LungeDistance;
 
@@ -146,6 +155,8 @@ public class BossCombat : MonoBehaviour
 
     public void PrepareAttack1()
     {
+        attack1Next = Time.time + attack1Cooldown;
+
         PrepareAttack(attack1Radius, attack1Offset,
             attack1YHeight, attack1IsUnstoppable,
             attack1IsVisible, attack1WindupDuration);
@@ -153,6 +164,8 @@ public class BossCombat : MonoBehaviour
 
     public void PrepareAttack2()
     {
+        attack2Next = Time.time + attack2Cooldown;
+
         PrepareAttack(attack2Radius, attack2Offset,
             attack2YHeight, attack2IsUnstoppable,
             attack2IsVisible, attack2WindupDuration);
@@ -160,6 +173,8 @@ public class BossCombat : MonoBehaviour
 
     public void PrepareAttack3()
     {
+        attack3Next = Time.time + attack3Cooldown;
+
         PrepareAttack(attack3Radius, attack3Offset,
             attack3YHeight, attack3IsUnstoppable,
             attack3IsVisible, attack3WindupDuration);
@@ -169,7 +184,7 @@ public class BossCombat : MonoBehaviour
         float yHeight, bool isUnstoppable, bool isVisible,
         float windupDuration)
     {
-        //animator.SetBool("unstoppable", isUnstoppable);
+        attackDirection = ((Vector2)player.position - rb.position).normalized;
         isAttacking = true;
 
         if (isVisible)
@@ -278,6 +293,13 @@ public class BossCombat : MonoBehaviour
             bossVisual.localPosition = originalVisualPosition;
 
         isAttacking = false;
-        //animator.SetBool("unstoppable", false);
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(
+            getAttackPoint(attack3Offset, attack3YHeight),
+            attack3Radius);
     }
 }
