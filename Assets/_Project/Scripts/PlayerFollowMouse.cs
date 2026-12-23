@@ -20,6 +20,7 @@ public class PlayerFollowMouse : MonoBehaviour
         if (!mainCam)
             return;
         Vector2 mousePos = mainCam.ScreenToWorldPoint(context.ReadValue<Vector2>());
-        _lastDirection = (mousePos - ((Vector2)transform.position)).normalized;
+        float xDirection = Mathf.Sign(mousePos.x - transform.position.x);
+        _lastDirection = new Vector2(xDirection, 0);
     }
 }

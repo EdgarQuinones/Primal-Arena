@@ -5,8 +5,12 @@ public class OnEnemyHurt : StateMachineBehaviour
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        animator.GetComponent<Health>().SetIsHurting(true);
+        if (animator.GetComponent<EnemyCombat>())
+        {
         animator.GetComponent<EnemyCombat>().SetIsAttacking(false);
+        animator.GetComponent<EnemyCombat>().HideAttack();  
+        }
+        animator.GetComponent<Health>().SetIsHurting(true);
         animator.ResetTrigger("Attack1");
     }
 

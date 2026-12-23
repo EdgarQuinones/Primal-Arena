@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private Health health;
 
     [SerializeField]
-    private float speed = 5.0f;
+    private float Xspeed = 3.2f, Yspeed = 3.8f;
 
     private void Awake()
     {
@@ -38,13 +38,19 @@ public class PlayerMovement : MonoBehaviour
     
     private void FixedUpdate()
     {
-        if (!health.isAlive || health.isHurting)
+        if (!health.isAlive)
         {
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        rb.linearVelocity = moveInput * speed;
+        if (health.isHurting)
+        {
+            rb.linearVelocity = new Vector2(moveInput.x * Xspeed, moveInput.y * Yspeed) / 2;
+            return;
+        }
+
+        rb.linearVelocity = new Vector2(moveInput.x * Xspeed, moveInput.y * Yspeed);
     }
 
     private void Update()

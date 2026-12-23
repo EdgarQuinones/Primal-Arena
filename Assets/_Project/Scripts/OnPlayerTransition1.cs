@@ -13,9 +13,11 @@ public class OnPlayerTransition1 : StateMachineBehaviour
     {
         if (PlayerCombat.inputReceived)
         {
-            animator.SetTrigger("Attack2");
             PlayerCombat.canReceiveInput = false;
             PlayerCombat.inputReceived = false;
+            animator.SetTrigger("Attack2");
         }
     }
+
+
 }

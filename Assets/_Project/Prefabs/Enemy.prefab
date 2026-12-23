@@ -207,7 +207,14 @@ MonoBehaviour:
   maxYAttackRange: 0.5
   attackCooldown: 0.5
   hurtDelay: 0.15
+  windupDuration: 0.5
+  radius: 0.75
+  offset: 0.75
+  yHeight: 0.55
   damage: 10
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!95 &8922634298353984836
 Animator:
   serializedVersion: 7

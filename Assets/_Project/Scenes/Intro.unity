@@ -562,14 +562,14 @@ MonoBehaviour:
   storyText: {fileID: 2049817516}
   storyLines:
   - 'For centuries, the orcs of Gor''Vash have spared the town of Shadowfen in exchange
-    for its mightiest knights, condemned to fight in a coliseum for the amusement
+    for its mightiest knights, condemned to fight in a colosseum for the amusement
     of their fearsome chieftain.
 
 
-    No knight has come as far as you. Having caught
-    the attention of the Elite Orc, you now stand a chance to end this bloodshed
-    and free your people. They call it... the Primal Arena.'
-  typingSpeed: 0.06
+    No knight has come as far as you. You now
+    stand a chance to end this bloodshed and free your people. They call it... the
+    Primal Arena.'
+  typingSpeed: 0.04
   lineDelay: 4
 --- !u!4 &1003146422
 Transform:
