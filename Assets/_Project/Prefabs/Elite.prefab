@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a42fd5864028adc48ba80edc7ca3583d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 100
+  _maxHealth: 800
   deathSprite: {fileID: 2861301795316191326, guid: 61713dacf39091d42940debdec3ab57d, type: 3}
   deathTimer: 1
 --- !u!50 &2028701130113344497
